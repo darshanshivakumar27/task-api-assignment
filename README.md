@@ -1,59 +1,47 @@
-# Untested API Assignment
+# Task API Assignment
 
 ## Overview
-This project is a backend task management API built using Node.js and Express. The assignment involved analyzing existing code, identifying bugs, fixing issues, writing tests, and implementing missing features.
+This project is a backend task management API built using Node.js and Express. The assignment involved analyzing an untested codebase, identifying bugs, fixing them, and adding test coverage.
 
 ---
 
-## Bug Fixes
+## Bugs Identified & Fixed
 
-1. Fixed incorrect status values (`todo`, `done` → `pending`, `completed`)
-2. Corrected filtering logic (used exact match instead of includes)
-3. Fixed pagination offset calculation
-4. Updated stats calculation to match correct status values
-5. Removed unintended priority change on task completion
-
----
-
-## Features Implemented
-
-- Task creation
-- Task update
-- Task deletion
-- Mark task as completed
-- Pagination and filtering
-- (Optional) Assign task endpoint
+1. Incorrect status values (`todo`, `done` → `pending`, `completed`)
+2. Wrong filtering logic using `.includes()` instead of exact match
+3. Pagination bug (`page * limit` instead of `(page - 1) * limit`)
+4. Stats calculation mismatch
+5. Unexpected priority modification during task completion
 
 ---
 
-## Testing
+## Tests Added
 
-Implemented unit tests using Jest:
 - Create task
 - Get all tasks
-- Find task by ID
+- Find by ID
 - Complete task
 - Delete task
-- Edge case handling
+- Edge case (invalid ID)
 
 ---
 
 ## Improvements (If more time)
 
-- Add integration tests
-- Add database instead of in-memory storage
-- Improve validation and error handling
+- Add integration tests for API endpoints  
+- Add database instead of in-memory storage  
+- Improve validation and error handling  
 
 ---
 
 ## Observations
 
-There were inconsistencies in status values across the codebase which could cause API issues.
+The codebase had inconsistent status naming, which could break API consumers and lead to incorrect behavior.
 
 ---
 
-## Questions
+## Questions Before Production
 
-- Should tasks be stored in a database?
+- Should we use a database instead of in-memory storage?
 - What validation rules are required?
-- Are there scaling requirements?
+- Are there performance or scaling requirements?
